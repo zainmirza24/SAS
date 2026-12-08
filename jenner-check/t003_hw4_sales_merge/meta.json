@@ -1,0 +1,7 @@
+{
+  "bundle": "t003_hw4_sales_merge",
+  "source_file": "HW4.sas",
+  "source_blob_sha": "88a825ffd93b962c7996a9d07833f4d6de94ea96",
+  "source_commit": "c423f6c62b5461428f83012dd116e86bf445ea59",
+  "notes": "Sales/parts/employee merges with PROC PRINT SUMBY; the three tab-delimited input files replaced by inline datalines (small mock rows), logic unchanged."
+}
