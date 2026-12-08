@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_hw3_random_simulations",
+  "source_file": "HW3.sas",
+  "source_blob_sha": "31e454911baa13aef05bbff97026d9adcdeb95fd",
+  "source_commit": "c423f6c62b5461428f83012dd116e86bf445ea59",
+  "notes": "Random-sum and broken-stick simulations with DO UNTIL loops, MEANS and GPLOT; script unmodified."
+}

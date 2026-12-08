@@ -1,0 +1,176 @@
+1          options obs=100; /* cap input rows for the captured run */
+NOTE: Option OBS changed to 100.
+2
+3          data Hw4Sales;
+4          infile datalines dlm = '09'X;
+5          input ID $ TRANS PART_NO QUANTITY;
+6          datalines;
+15         ;
+16         run;
+NOTE: DATA WORK.HW4SALES
+
+NOTE: Processing inline DATALINES (8 lines)
+
+NOTE: The data set WORK.HW4SALES has 8 observations and 4 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+17
+18         proc sort data = Hw4Sales;
+19         by PART_NO;
+20         run;
+NOTE: PROC SORT data=WORK.HW4SALES
+
+NOTE: There were 8 observations read from the data set WORK.HW4SALES.
+NOTE: The data set WORK.HW4SALES has 8 observations and 4 variables.
+NOTE: PROC SORT statement used.
+21
+22         data Hw4Parts;
+23         infile datalines dlm = '09'X;
+24         input PART_NO PRICE;
+25         datalines;
+30         ;
+31         run;
+NOTE: DATA WORK.HW4PARTS
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.HW4PARTS has 4 observations and 2 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+32
+33         data Hw4Employ;
+34         infile datalines dlm = '09'X;
+35         input ID $ GENDER $ DOB MMDDYY8.;
+36         format DOB MMDDYY8.;
+37         datalines;
+42         ;
+43         run;
+NOTE: DATA WORK.HW4EMPLOY
+
+NOTE: Processing inline DATALINES (4 lines)
+
+NOTE: The data set WORK.HW4EMPLOY has 4 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+44
+45         proc sort data = Hw4Employ;
+46         by ID;
+47         run;
+NOTE: PROC SORT data=WORK.HW4EMPLOY
+
+NOTE: There were 4 observations read from the data set WORK.HW4EMPLOY.
+NOTE: The data set WORK.HW4EMPLOY has 4 observations and 3 variables.
+NOTE: PROC SORT statement used.
+48
+49         /**1A.**/
+50         data NEW_Hw4Sales;
+51         merge Hw4Parts Hw4Sales;
+52         by part_NO;
+53         Total_Hw4Sales = QUANTITY;
+54         keep ID TRANS Total_Hw4Sales;
+55         *PART NO 789 does not have a quantity listed;
+56         run;
+NOTE: DATA WORK.NEW_HW4SALES
+
+
+NOTE: There were 4 observations read from the data set WORK.HW4PARTS.
+NOTE: There were 8 observations read from the data set WORK.HW4SALES.
+NOTE: The data set WORK.NEW_HW4SALES has 8 observations and 3 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+57
+58         proc sort data = NEW_Hw4Sales;
+59         by trans;
+60         run;
+NOTE: PROC SORT data=WORK.NEW_HW4SALES
+
+NOTE: There were 8 observations read from the data set WORK.NEW_HW4SALES.
+NOTE: The data set WORK.NEW_HW4SALES has 8 observations and 3 variables.
+NOTE: PROC SORT statement used.
+61
+62         proc print data = NEW_Hw4Sales noobs;
+63         sumby trans;
+64         by trans;
+65         run;
+NOTE: PROC PRINT data=WORK.NEW_HW4SALES
+
+
+NOTE: There were 8 observations read from the data set WORK.NEW_HW4SALES.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+66
+67         /**1B.**/
+68         proc sort data = New_Hw4Sales;
+69         by ID;
+70         run;
+NOTE: PROC SORT data=WORK.NEW_HW4SALES
+
+NOTE: There were 8 observations read from the data set WORK.NEW_HW4SALES.
+NOTE: The data set WORK.NEW_HW4SALES has 8 observations and 3 variables.
+NOTE: PROC SORT statement used.
+71
+72         data ZM;
+73         merge NEW_Hw4Sales Hw4Employ;
+74         by ID;
+75         run;
+NOTE: DATA WORK.ZM
+
+
+NOTE: There were 8 observations read from the data set WORK.NEW_HW4SALES.
+NOTE: There were 4 observations read from the data set WORK.HW4EMPLOY.
+NOTE: The data set WORK.ZM has 8 observations and 5 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+76
+77         proc sort data = ZM;
+78         by ID;
+79         run;
+NOTE: PROC SORT data=WORK.ZM
+
+NOTE: There were 8 observations read from the data set WORK.ZM.
+NOTE: The data set WORK.ZM has 8 observations and 5 variables.
+NOTE: PROC SORT statement used.
+80
+81         proc print data = ZM;
+82         sumby ID;
+83         by ID;
+84         format DOB MMDDYY8.;
+85         title "Question 1B.";
+86         run;
+NOTE: PROC PRINT data=WORK.ZM
+
+
+NOTE: There were 8 observations read from the data set WORK.ZM.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+87
+88         /**1C.**/
+89         proc sort data = ZM;
+90         by Gender;
+91         run;
+NOTE: PROC SORT data=WORK.ZM
+
+NOTE: There were 8 observations read from the data set WORK.ZM.
+NOTE: The data set WORK.ZM has 8 observations and 5 variables.
+NOTE: PROC SORT statement used.
+92
+93         proc print data = ZM;
+94         sumby gender;
+95         by gender;
+96         format DOB MMDDYY8.;
+97         title "Question 1C.";
+98         run;
+NOTE: PROC PRINT data=WORK.ZM
+
+
+NOTE: There were 8 observations read from the data set WORK.ZM.
+NOTE: PROC PRINT elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds

@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_hw2_clt_simulation",
+  "source_file": "HW2.sas",
+  "source_blob_sha": "5f0fd41235d8f32c5d4d0a0cc3b9c299cb8045a4",
+  "source_commit": "c423f6c62b5461428f83012dd116e86bf445ea59",
+  "notes": "Simulates 900 batches of 400 Beta(0.6,0.4) and Pareto(6.5) draws and summarises the sample means with MEANS, FREQ, UNIVARIATE; script unmodified."
+}
